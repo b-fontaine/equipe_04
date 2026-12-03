@@ -10,12 +10,7 @@ typedef RouteDemo = ({
   int usure,
   int renomPromis,
 });
-typedef TraverseeDemo = ({
-  int id,
-  int passeurId,
-  int routeId,
-  int eclat,
-});
+typedef TraverseeDemo = ({int id, int passeurId, int routeId, int eclat});
 
 class JeuDemo {
   JeuDemo({
