@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../domain/regles/aptitudes_officielles.dart';
 import '../domain/regles/juger_traversee.dart';
 import 'jugement_cubit.dart';
 
@@ -14,13 +15,15 @@ class JugementPage extends StatefulWidget {
 
 class _JugementPageState extends State<JugementPage> {
   final _eclat = TextEditingController(text: '11');
-  final _bonus = TextEditingController(text: '6');
+  final _rang = TextEditingController(text: '1');
+  Voie _voie = Voie.veneur;
+  NaturePeril _nature = NaturePeril.bete;
   final _peril = TextEditingController(text: '17');
 
   @override
   void dispose() {
     _eclat.dispose();
-    _bonus.dispose();
+    _rang.dispose();
     _peril.dispose();
     super.dispose();
   }
@@ -43,13 +46,35 @@ class _JugementPageState extends State<JugementPage> {
           const Text('Meneur = futur greffier ; joueur = futur passeur.'),
           const SizedBox(height: 16),
           _champ(_eclat, 'Éclat de la lune (1 à 20)'),
-          _champ(_bonus, 'Bonus total'),
+          DropdownButton<Voie>(
+            value: _voie,
+            items: [
+              for (final voie in Voie.values)
+                DropdownMenuItem(value: voie, child: Text(voie.name)),
+            ],
+            onChanged: (voie) {
+              if (voie != null) setState(() => _voie = voie);
+            },
+          ),
+          DropdownButton<NaturePeril>(
+            value: _nature,
+            items: [
+              for (final nature in NaturePeril.values)
+                DropdownMenuItem(value: nature, child: Text(nature.name)),
+            ],
+            onChanged: (nature) {
+              if (nature != null) setState(() => _nature = nature);
+            },
+          ),
+          _champ(_rang, 'Rang (1 à 5)'),
           _champ(_peril, 'Péril'),
           const SizedBox(height: 16),
           FilledButton(
-            onPressed: () => context.read<JugementCubit>().calculer(
+            onPressed: () => context.read<JugementCubit>().calculerAvecAptitude(
               _eclat.text,
-              _bonus.text,
+              _voie,
+              _nature,
+              _rang.text,
               _peril.text,
             ),
             child: const Text('Calculer le jugement'),
