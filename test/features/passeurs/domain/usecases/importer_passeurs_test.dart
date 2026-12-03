@@ -28,9 +28,7 @@ void main() {
     final depot = PasseursEnMemoire();
     final utilisateur = UtilisateurCourantSimule(role: Role.meneur);
     final importer = ImporterPasseurs(depot, utilisateur);
-    final rapport = await importer(
-      '${entete}"Brume;01";veneur;pseudo-demo-1',
-    );
+    final rapport = await importer('${entete}"Brume;01";veneur;pseudo-demo-1');
 
     expect(rapport.importees, 1);
     expect((await depot.lire()).single.pseudonyme, 'Brume;01');
