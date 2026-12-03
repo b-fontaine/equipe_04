@@ -1,19 +1,22 @@
-# Fiche de conformité : <nom du projet>
-Équipe n° <X> (identifiants GitHub : <@id1, @id2...>) · Thème : <A, B ou C> · Version : <n> · Date : <JJ/MM/AAAA>
-(Dépôt public : aucun nom civil, aucune adresse de courriel dans cette fiche.)
+# Fiche de conformité : CendrePass (nom proposé)
+Équipe n° 04 (identifiants GitHub : à confirmer par l'équipe) · Thème : A · Version : 0.1 (brouillon) · Date : 03/12/2026
 
-1. Finalité (une phrase) :
-2. Données traitées (liste ; réelles ou fictives ; sensibles oui/non) :
-3. Personnes concernées (qui ? combien ?) :
-4. Base légale ou justification (art. 6 RGPD) / justification « données fictives » :
-5. Durée de conservation et date de suppression :
-6. Hébergement et sous-traitants (ex. : build web publié sur GitHub Pages, public, données fictives uniquement ; stockage local drift/SQLite non chiffré dans l'application ; dont le fournisseur de modèle d'IA ; pays) :
-7. Ce qui part dans les prompts (rien de personnel : confirmer) :
-8. Décision automatisée (art. 22) ? Humain dans la boucle (qui ?) :
-9. Rôle AI Act : fournisseur ou déployeur ? (justification) :
-   Classement AI Act, une case : [ ] hors champ  [ ] minimal  [ ] obligations de transparence (art. 50)  [ ] haut risque  [ ] interdit
-   Justification (commencer par : est-ce un système d'IA au sens de l'art. 3, point 1 ?) :
-10. Droits : comment une personne accède, corrige, efface ses données :
-11. Mesures (minimisation, pseudonymes, accès par rôle, journaux sans données personnelles, tests d'autorisation ; contrôles de l'import CSV via file_picker : taille max, rejet motivé, pas de donnée réelle) :
-12. Risques résiduels et limites d'usage (« n'utilisez pas cet outil pour... ») :
-13. Validation RSSI (rôle : enseignant simulant le RSSI, ou RSSI de l'établissement ; pas de nom) : date, décision (go / go sous conditions / no-go), conditions :
+1. Finalité : gérer un registre fictif de passeurs et appliquer des règles déterministes de jugement des traversées.
+2. Données traitées : pseudonymes fictifs, voies, routes, saisons, souffle, renom, rang, historique et identifiants techniques ; aucune donnée réelle ni sensible autorisée.
+3. Personnes concernées : aucune personne réelle représentée dans le registre ; 60 passeurs fictifs dans le jeu de démonstration. Les comptes GitHub et éventuelles données de connexion des plateformes relèvent d'un traitement distinct.
+4. Justification : données synthétiques sans lien avec une personne identifiable ; ne pas assimiler un pseudonyme réel à une donnée anonyme. Toute utilisation réelle nécessite une nouvelle analyse.
+5. Conservation : une saison de démonstration, puis export CSV, suppression ou anonymisation des pseudonymes, arrêt du service et archivage du dépôt. Date précise à confirmer.
+6. Hébergement : GitHub Pages public prévu, stockage local Drift/SQLite non chiffré dans le navigateur. Publication avec ressources web embarquées prévue pour limiter les appels tiers. Assistance de développement par IA ; fournisseurs, pays et conditions exactes à confirmer avant validation.
+7. Prompts : uniquement code, règles fictives et données synthétiques ; aucun secret ou renseignement personnel réel dans les prompts du projet.
+8. Décision automatisée : calcul déterministe sur des personnages fictifs, sans effet juridique ou significatif sur une personne réelle ; le greffier fictif saisit l'éclat et contrôle le résultat. Cette conclusion est limitée au prototype prévu.
+9. AI Act : application finale prévue sans modèle d'IA embarqué, utilisant des règles déterministes. Proposition de classement de l'application : [x] hors champ [ ] minimal [ ] transparence [ ] haut risque [ ] interdit. À confirmer avec l'enseignant ; le recours à un assistant IA pour développer constitue un usage distinct.
+10. Droits : mention d'information visible à prévoir ; consultation, correction selon rôle, effacement documenté d'un utilisateur fictif et de ses données ; vérifier absence d'orphelins et préciser le devenir des traversées. Export de fin de saison prévu.
+11. Mesures : données minimales et fictives, identifiants numériques dans les journaux, garde RequireRole dans les cas d'usage, contrôle du propriétaire, tests de refus ; import via file_picker avec taille maximale à valider, validation et rapport motivé des rejets.
+12. Risques résiduels : saisie accidentelle de données réelles, stockage local non chiffré, accès public au code, rôle simulé contournable, erreur de règle ou d'import. Ne pas utiliser pour des personnes réelles ni pour une décision réelle. Aucune authentification de production.
+13. Validation RSSI : en attente ; enseignant simulant le RSSI ou RSSI de l'établissement. Date, décision et conditions non renseignées.
+
+## Mention d'information proposée (à intégrer et valider)
+Prototype pédagogique : toutes les données saisies doivent être fictives. Le registre est stocké localement dans votre navigateur ; l'application et son code sont publics. Aucun compte réel ni mot de passe n'est requis. Les droits sont simulés. Ne saisissez aucune information personnelle. Le registre est destiné à une saison de démonstration, suivie d'un export et de la clôture du service. Les modalités de correction et d'effacement seront précisées après validation du prototype.
+
+## État
+Brouillon préparé avec assistance IA, à relire par les étudiants et à valider par l'enseignant. Aucune mesure non implémentée n'est déclarée opérationnelle.
