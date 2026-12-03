@@ -17,10 +17,6 @@ class CalculerJugement {
     required int peril,
   }) {
     garde.verifier(_utilisateur);
-    return jugerTraversee(
-      eclat: eclat,
-      bonusTotal: bonusTotal,
-      peril: peril,
-    );
+    return jugerTraversee(eclat: eclat, bonusTotal: bonusTotal, peril: peril);
   }
 }
