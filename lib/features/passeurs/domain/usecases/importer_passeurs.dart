@@ -36,12 +36,9 @@ class ImporterPasseurs {
       throw const FormatException('Fichier trop volumineux (1 Mio maximum).');
     }
 
-    final texte = contenu.startsWith('\uFEFF')
-        ? contenu.substring(1)
-        : contenu;
+    final texte = contenu.startsWith('\uFEFF') ? contenu.substring(1) : contenu;
     final lignes = const LineSplitter().convert(texte);
-    if (lignes.isEmpty ||
-        lignes.first.trim() != 'pseudonyme;voie;proprietaire') {
+    if (lignes.isEmpty || lignes.first.trim() != 'pseudonyme;voie;proprietaire') {
       throw const FormatException('En-tête CSV invalide.');
     }
 
