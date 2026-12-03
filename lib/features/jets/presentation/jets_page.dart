@@ -68,6 +68,10 @@ class _Contenu extends StatelessWidget {
               ),
             ],
           ),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).pushNamed('/routes'),
+            child: const Text('Routes du comptoir'),
+          ),
           const SizedBox(height: 16),
           if (dernier != null)
             Text(
