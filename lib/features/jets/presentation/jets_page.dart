@@ -68,6 +68,10 @@ class _Contenu extends StatelessWidget {
               ),
             ],
           ),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).pushNamed('/passeurs'),
+            child: const Text('Registre des passeurs'),
+          ),
           const SizedBox(height: 16),
           if (dernier != null)
             Text(
