@@ -9,6 +9,8 @@ import '../../features/jets/domain/usecases/lancer_un_de.dart';
 import '../../features/jets/domain/usecases/lire_historique.dart';
 import '../../features/jets/domain/usecases/vider_historique.dart';
 import '../../features/jets/presentation/jets_cubit.dart';
+import '../../features/traversees/domain/usecases/calculer_jugement.dart';
+import '../../features/traversees/presentation/jugement_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -33,6 +35,9 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     sl.get<UtilisateurCourantSimule>,
   );
   sl.registerFactory<RoleCubit>(() => RoleCubit(sl()));
+
+  sl.registerFactory<CalculerJugement>(() => CalculerJugement(sl()));
+  sl.registerFactory<JugementCubit>(() => JugementCubit(sl()));
 
   // Feature jets : data, puis domain, puis presentation.
   sl.registerLazySingleton<SourceDeHasard>(
