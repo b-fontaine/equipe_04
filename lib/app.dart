@@ -6,6 +6,8 @@ import 'core/di/injection.dart';
 import 'core/presentation/role_cubit.dart';
 import 'features/jets/presentation/jets_cubit.dart';
 import 'features/jets/presentation/jets_page.dart';
+import 'features/routes/presentation/routes_cubit.dart';
+import 'features/routes/presentation/routes_page.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -25,6 +27,12 @@ class App extends StatelessWidget {
         supportedLocales: const [Locale('fr', 'FR')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: const JetsPage(),
+        routes: {
+          '/routes': (_) => BlocProvider(
+            create: (_) => sl<RoutesCubit>()..charger(),
+            child: const RoutesPage(),
+          ),
+        },
       ),
     );
   }
