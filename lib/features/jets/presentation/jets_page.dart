@@ -68,6 +68,10 @@ class _Contenu extends StatelessWidget {
               ),
             ],
           ),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).pushNamed('/jugement'),
+            child: const Text('Jugement des traversées'),
+          ),
           const SizedBox(height: 16),
           if (dernier != null)
             Text(
