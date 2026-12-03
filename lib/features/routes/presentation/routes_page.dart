@@ -70,8 +70,7 @@ class _RoutesPageState extends State<RoutesPage> {
               crossAxisAlignment: .start,
               children: [
                 if (state.erreur case final erreur?) Text(erreur),
-                if (state.routes.isEmpty)
-                  const Text('Aucune route ouverte.'),
+                if (state.routes.isEmpty) const Text('Aucune route ouverte.'),
                 for (final route in state.routes)
                   Card(
                     child: ListTile(
