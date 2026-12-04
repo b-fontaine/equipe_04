@@ -12,5 +12,19 @@
       "Edit(/test/acceptance/**)",
       "Bash(flutter pub upgrade*)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "flutter test",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
   }
 }
