@@ -4,13 +4,13 @@ import '../../../../core/domain/roles/utilisateur_courant.dart';
 import '../entities/passeur.dart';
 import '../repositories/passeurs_repository.dart';
 
-/// Les rôles du squelette seront renommés lors de l'intégration du thème.
+/// Gestion du registre avec contrôle du propriétaire et du rôle.
 class GererPasseurs {
   GererPasseurs(this._repository, this._utilisateur);
 
   final PasseursRepository _repository;
   final UtilisateurCourant _utilisateur;
-  static const _garde = RequireRole({Role.meneur});
+  static const _garde = RequireRole({Role.greffier});
 
   Future<List<Passeur>> lire() => _repository.lire();
 
