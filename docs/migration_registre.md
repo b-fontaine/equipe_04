@@ -1,32 +1,29 @@
-# Migration SQLite — préparation de la version 2
+# Migration du registre — version 2
 
-Cette branche prépare les deux tables correspondant aux prototypes actuels.
-Elles ne sont pas encore enregistrées dans la base. La version 1 et ses
-instantanés restent intacts.
+La version 2 ajoute les cinq tables métier voie, passeur, saison, route et traversee.
+La table jets de la version 1 est conservée. Les clés étrangères sont activées à
+l'ouverture et les quatre voies officielles sont initialisées sans doublon.
 
-## Procédure à exécuter sur un poste Flutter 3.50.1
+Les instantanés et les étapes de migration ont été générés par drift_dev dans
+GitHub Actions. Aucun instantané v1 n'a été modifié manuellement.
 
-1. Confirmer les champs du modèle et les barèmes avec l'énoncé.
-2. Ajouter les imports des tables et les déclarer avec Jets dans
-   @DriftDatabase(tables: [Jets, Passeurs, Routes]).
-3. Passer schemaVersion à 2.
-4. Exécuter flutter pub get --enforce-lockfile, puis
-   dart run build_runner build --delete-conflicting-outputs et
-   dart run drift_dev make-migrations.
-5. Importer le fichier d'étapes généré avant la directive part, puis
-   implémenter from1To2 avec m.createTable(schema.passeurs) et
-   m.createTable(schema.routes). Conserver jets et ses données.
-6. Ajouter les adaptateurs Drift et les tests d'intégrité et de migration.
-   Remplacer les adaptateurs en mémoire dans injection.dart seulement après
-   validation.
-7. Exécuter dart format ., puis les six contrôles du README.
-8. Versionner uniquement les fichiers générés par les outils officiels et
-   vérifier qu'aucun instantané déjà fusionné n'a changé.
+## Vérification
 
-Les tables candidates ne comportent pas encore le souffle, le renom et le
-rang du passeur : ces champs seront définis avec leurs valeurs initiales et
-leurs contraintes officielles. Aucun résultat de migration n'est attesté.
+Sur la branche, exécuter :
 
-Blocage : Flutter/Dart ne sont pas disponibles dans l'environnement
-d'exécution de l'assistant. Ne pas fabriquer les instantanés ni les étapes
-générées à la main.
+```sh
+flutter pub get --enforce-lockfile
+dart run build_runner build --delete-conflicting-outputs
+dart run drift_dev make-migrations
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+```
+
+Le contrôle des instantanés a réussi avant les corrections de formatage.
+La génération et le formatage ciblé ont réussi (run 47294183940).
+La CI du commit généré demandait une action (run 47294455931, aucun job).
+La validation complète de la migration et des tests de persistance reste requise.
+
+Le dépôt des passeurs est raccordé à SQLite ; les routes restent en mémoire.
+Ne pas fusionner avant CI verte et revue humaine.
