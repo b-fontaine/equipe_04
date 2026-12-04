@@ -17,6 +17,12 @@
 - Voir `docs/ARCHITECTURE.md` avant de créer un fichier ; la feature `lib/features/jets/` sert d'exemple.
 - Toute modification d'une table drift = `schemaVersion` + 1 et la procédure de `docs/ARCHITECTURE.md` (section 7, migrations).
 
+## Règles du thème A
+- Le domaine ne tire jamais d'aléa ni ne lit l'horloge : l'éclat de la lune arrive en paramètre. Les sources non déterministes éventuelles sont injectées, jamais créées dans domain/.
+- Les sept scénarios d'acceptation du clou sont rédigés par le gardien produit humain avant le code de l'agent sur les règles restantes. Aucun agent ne les crée ni ne les modifie.
+- Les libellés du monde restent dans lib/core/presentation/lexique.dart ; le domaine ne connaît que les codes officiels.
+- Toute contribution assistée par IA doit être relue par un humain ; consigner les limites et les résultats effectivement observés.
+
 ## Interdits
 - Ne jamais modifier, désactiver ni supprimer un test pour le faire passer.
 - Ne jamais modifier `test/acceptance/`.
