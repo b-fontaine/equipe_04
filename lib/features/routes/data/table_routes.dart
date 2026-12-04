@@ -11,9 +11,8 @@ class Routes extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get saisonId => integer().references(Saisons, #id)();
   TextColumn get titre => text().check(titre.length.isBiggerThanValue(0))();
-  TextColumn get nature => text().check(
-    nature.isIn(['bete', 'terrain', 'mirage', 'faction']),
-  )();
+  TextColumn get nature =>
+      text().check(nature.isIn(['bete', 'terrain', 'mirage', 'faction']))();
   IntColumn get peril => integer().check(peril.isBiggerOrEqualValue(1))();
   IntColumn get usure => integer().check(usure.isBiggerOrEqualValue(0))();
   IntColumn get renomPromis =>
