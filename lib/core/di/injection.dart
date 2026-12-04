@@ -12,6 +12,7 @@ import '../../features/jets/presentation/jets_cubit.dart';
 import '../../features/passeurs/data/passeurs_en_memoire.dart';
 import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
 import '../../features/passeurs/domain/usecases/gerer_passeurs.dart';
+import '../../features/passeurs/domain/usecases/importer_passeurs.dart';
 import '../../features/passeurs/presentation/passeurs_cubit.dart';
 import '../../features/routes/data/routes_en_memoire.dart';
 import '../../features/routes/domain/repositories/routes_repository.dart';
@@ -46,7 +47,8 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
 
   sl.registerLazySingleton<PasseursRepository>(PasseursEnMemoire.new);
   sl.registerFactory<GererPasseurs>(() => GererPasseurs(sl(), sl()));
-  sl.registerFactory<PasseursCubit>(() => PasseursCubit(sl()));
+  sl.registerFactory<ImporterPasseurs>(() => ImporterPasseurs(sl(), sl()));
+  sl.registerFactory<PasseursCubit>(() => PasseursCubit(sl(), sl()));
   sl.registerLazySingleton<RoutesRepository>(RoutesEnMemoire.new);
   sl.registerFactory<GererRoutes>(() => GererRoutes(sl(), sl()));
   sl.registerFactory<RoutesCubit>(() => RoutesCubit(sl()));

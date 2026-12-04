@@ -2,20 +2,40 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../domain/entities/passeur.dart';
 import '../domain/usecases/gerer_passeurs.dart';
+import '../domain/usecases/importer_passeurs.dart';
 
 class PasseursState {
-  const PasseursState({this.fiches = const [], this.erreur});
+  const PasseursState({this.fiches = const [], this.erreur, this.rapport});
 
   final List<Passeur> fiches;
   final String? erreur;
+  final RapportImport? rapport;
 }
 
 class PasseursCubit extends Cubit<PasseursState> {
-  PasseursCubit(this._gerer) : super(const PasseursState());
+  PasseursCubit(this._gerer, this._importer) : super(const PasseursState());
 
   final GererPasseurs _gerer;
+  final ImporterPasseurs _importer;
 
   Future<void> charger() => _agir(() async {});
+
+  Future<void> importer(String contenu) async {
+    try {
+      final rapport = await _importer(contenu);
+      final fiches = await _gerer.lire();
+      if (!isClosed) emit(PasseursState(fiches: fiches, rapport: rapport));
+    } catch (erreur) {
+      final fiches = await _gerer.lire();
+      if (!isClosed) {
+        emit(PasseursState(fiches: fiches, erreur: erreur.toString()));
+      }
+    }
+  }
+
+  void signalerErreurImport(String message) {
+    emit(PasseursState(fiches: state.fiches, erreur: message));
+  }
 
   Future<void> inscrire(String pseudo, String voie, String proprietaire) =>
       _agir(() async {

@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,12 +66,22 @@ class _PasseursPageState extends State<PasseursPage> {
             },
             child: const Text('Inscrire'),
           ),
+          OutlinedButton(
+            onPressed: () => _importerCsv(cubit),
+            child: const Text('Importer un CSV'),
+          ),
           const SizedBox(height: 16),
           BlocBuilder<PasseursCubit, PasseursState>(
             builder: (context, state) => Column(
               crossAxisAlignment: .start,
               children: [
                 if (state.erreur case final erreur?) Text(erreur),
+                if (state.rapport case final rapport?) ...[
+                  Text('Lignes importées : ${rapport.importees}'),
+                  Text('Lignes rejetées : ${rapport.rejets.length}'),
+                  for (final rejet in rapport.rejets)
+                    Text('Ligne ${rejet.ligne} : ${rejet.motif}'),
+                ],
                 if (state.fiches.isEmpty)
                   const Text('Aucun passeur enregistré.'),
                 for (final fiche in state.fiches)
@@ -99,6 +112,27 @@ class _PasseursPageState extends State<PasseursPage> {
         ],
       ),
     );
+  }
+
+  Future<void> _importerCsv(PasseursCubit cubit) async {
+    try {
+      final resultat = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['csv'],
+        allowMultiple: false,
+        withData: true,
+      );
+      if (!mounted || resultat == null) return;
+      final fichier = resultat.files.single;
+      final octets = fichier.bytes;
+      if (fichier.size > 1024 * 1024 || octets == null) {
+        cubit.signalerErreurImport('Fichier illisible ou trop volumineux.');
+        return;
+      }
+      await cubit.importer(utf8.decode(octets));
+    } catch (erreur) {
+      if (mounted) cubit.signalerErreurImport('Lecture du CSV impossible.');
+    }
   }
 
   Future<void> _modifier(PasseursCubit cubit, Passeur fiche) async {
