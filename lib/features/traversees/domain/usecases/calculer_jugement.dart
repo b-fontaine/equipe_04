@@ -4,11 +4,11 @@ import '../../../../core/domain/roles/utilisateur_courant.dart';
 import '../regles/aptitudes_officielles.dart';
 import '../regles/juger_traversee.dart';
 
-/// Utilise provisoirement le rôle meneur du squelette (futur greffier).
+/// Jugement réservé au greffier.
 class CalculerJugement {
   CalculerJugement(this._utilisateur);
 
-  static const garde = RequireRole({Role.meneur});
+  static const garde = RequireRole({Role.greffier});
 
   final UtilisateurCourant _utilisateur;
 
