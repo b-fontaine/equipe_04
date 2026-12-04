@@ -34,10 +34,24 @@ abstract final class Lexique {
   };
 
   static const syllabesDebut = [
-    'Vey', 'Sor', 'Tal', 'Orve', 'Nacre', 'Brume', 'Cend', 'Drel',
+    'Vey',
+    'Sor',
+    'Tal',
+    'Orve',
+    'Nacre',
+    'Brume',
+    'Cend',
+    'Drel',
   ];
   static const syllabesFin = [
-    'ran', 'nel', 'van', 'dre', 'combe', 'lune', 'vail', 'siel',
+    'ran',
+    'nel',
+    'van',
+    'dre',
+    'combe',
+    'lune',
+    'vail',
+    'siel',
   ];
 
   static const titresRoutes = [
