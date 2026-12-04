@@ -17,6 +17,5 @@ class Routes extends Table {
   IntColumn get usure => integer().check(usure.isBiggerOrEqualValue(0))();
   IntColumn get renomPromis =>
       integer().check(renomPromis.isBiggerOrEqualValue(0))();
-  TextColumn get statut =>
-      text().check(statut.isIn(['ouverte', 'fermee']))();
+  TextColumn get statut => text().check(statut.isIn(['ouverte', 'fermee']))();
 }

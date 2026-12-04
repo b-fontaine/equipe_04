@@ -34,26 +34,26 @@ class PasseursRepositoryDrift implements PasseursRepository {
     if (caracteristiques == null) {
       throw ArgumentError('Voie inconnue.');
     }
-    final ligne = await _base.into(_base.passeurs).insertReturning(
-      PasseursCompanion.insert(
-        nom: pseudonyme,
-        voieCode: voie,
-        rang: 1,
-        renom: 0,
-        souffleActuel: caracteristiques.souffleRang1,
-        proprietaire: proprietaire,
-      ),
-    );
+    final ligne = await _base
+        .into(_base.passeurs)
+        .insertReturning(
+          PasseursCompanion.insert(
+            nom: pseudonyme,
+            voieCode: voie,
+            rang: 1,
+            renom: 0,
+            souffleActuel: caracteristiques.souffleRang1,
+            proprietaire: proprietaire,
+          ),
+        );
     return _fiche(ligne);
   }
 
   @override
   Future<void> modifier(int id, {required String pseudonyme}) async {
-    final nombre = await (_base.update(
-      _base.passeurs,
-    )..where((p) => p.id.equals(id))).write(
-      PasseursCompanion(nom: Value(pseudonyme)),
-    );
+    final nombre =
+        await (_base.update(_base.passeurs)..where((p) => p.id.equals(id)))
+            .write(PasseursCompanion(nom: Value(pseudonyme)));
     if (nombre == 0) throw StateError('Fiche introuvable.');
   }
 
