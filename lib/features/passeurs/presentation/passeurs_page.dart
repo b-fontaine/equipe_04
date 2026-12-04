@@ -36,7 +36,7 @@ class _PasseursPageState extends State<PasseursPage> {
       body: ListView(
         padding: const .all(16),
         children: [
-          const Text('Registre SQLite — données fictives uniquement.'),
+          const Text('Prototype en mémoire — données fictives uniquement.'),
           const Text('Meneur = futur greffier ; joueur = futur passeur.'),
           TextField(
             key: const Key('pseudonyme'),
