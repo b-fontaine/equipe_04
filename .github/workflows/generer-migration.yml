@@ -1,0 +1,28 @@
+name: Génération des fichiers Drift (diagnostic)
+on:
+  push:
+    branches: [feature/sqlite-registre]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart run drift_dev make-migrations
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migration-drift-v2
+          path: |
+            drift_schemas/base_de_donnees/drift_schema_v2.json
+            lib/core/data/base_de_donnees.steps.dart
+            test/core/data/migrations/
+          if-no-files-found: error
+          retention-days: 7
