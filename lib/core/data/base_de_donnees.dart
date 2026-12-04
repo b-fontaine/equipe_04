@@ -7,6 +7,7 @@ import '../../features/passeurs/data/table_voies.dart';
 import '../../features/routes/data/table_routes.dart';
 import '../../features/routes/data/table_saisons.dart';
 import '../../features/traversees/data/table_traversees.dart';
+import 'base_de_donnees.steps.dart';
 import 'connexion.dart';
 
 part 'base_de_donnees.g.dart';
@@ -24,19 +25,15 @@ class BaseDeDonnees extends _$BaseDeDonnees {
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    onUpgrade: (m, from, to) async {
-      // Version 1 : première version, aucune étape à jouer.
-      // Pour passer en version 2, suivre docs/ARCHITECTURE.md, section 7 :
-      // `dart run drift_dev make-migrations` crée base_de_donnees.steps.dart,
-      // puis cette fonction est remplacée par les étapes, une par version :
-      //
-      // onUpgrade: stepByStep(
-      //   from1To2: (m, schema) async {
-      //     await m.deleteTable('jets');
-      //     await m.createTable(schema.fiches);
-      //   },
-      // ),
-    },
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        await m.createTable(schema.voie);
+        await m.createTable(schema.passeur);
+        await m.createTable(schema.saison);
+        await m.createTable(schema.route);
+        await m.createTable(schema.traversee);
+      },
+    ),
     beforeOpen: (details) async {
       // SQLite n'applique les clés étrangères que si on le lui demande, à chaque ouverture.
       await customStatement('PRAGMA foreign_keys = ON');
