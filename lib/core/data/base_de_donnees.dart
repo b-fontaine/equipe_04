@@ -37,6 +37,37 @@ class BaseDeDonnees extends _$BaseDeDonnees {
     beforeOpen: (details) async {
       // SQLite n'applique les clés étrangères que si on le lui demande, à chaque ouverture.
       await customStatement('PRAGMA foreign_keys = ON');
+      await initialiserVoies();
     },
   );
+
+  /// Insère les quatre références officielles sans modifier les lignes existantes.
+  Future<void> initialiserVoies() async {
+    const references = [
+      ('veneur', 30, 10, 5, 1, 0, 0),
+      ('pisteur', 22, 8, 1, 5, 0, 0),
+      ('lanternier', 16, 6, 0, 1, 5, 1),
+      ('heraut', 24, 8, 1, 0, 1, 5),
+    ];
+    await batch((b) {
+      for (final (code, souffle, gain, bete, terrain, mirage, faction)
+          in references) {
+        b.insert(
+          voies,
+          VoiesCompanion.insert(
+            code: code,
+            nom: code,
+            souffleRang1: souffle,
+            gainSouffleParRang: gain,
+            aptitudeBete: bete,
+            aptitudeTerrain: terrain,
+            aptitudeMirage: mirage,
+            aptitudeFaction: faction,
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
+      }
+    });
+  }
 }
+
