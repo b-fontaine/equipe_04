@@ -6,9 +6,8 @@ class Voies extends Table {
   @override
   String get tableName => 'voie';
 
-  TextColumn get code => text().check(
-    code.isIn(['veneur', 'pisteur', 'lanternier', 'heraut']),
-  )();
+  TextColumn get code =>
+      text().check(code.isIn(['veneur', 'pisteur', 'lanternier', 'heraut']))();
 
   TextColumn get nom => text()();
   IntColumn get souffleRang1 =>
