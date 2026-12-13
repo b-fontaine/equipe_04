@@ -4,13 +4,13 @@ import '../../../../core/domain/roles/utilisateur_courant.dart';
 import '../entities/route.dart';
 import '../repositories/routes_repository.dart';
 
-/// Rôles du squelette conservés provisoirement.
+/// Ouverture des routes réservée au greffier.
 class GererRoutes {
   GererRoutes(this._repository, this._utilisateur);
 
   final RoutesRepository _repository;
   final UtilisateurCourant _utilisateur;
-  static const _garde = RequireRole({Role.meneur});
+  static const _garde = RequireRole({Role.greffier});
 
   Future<List<RouteDuComptoir>> lire() => _repository.lire();
 
