@@ -9,6 +9,16 @@ import '../../features/jets/domain/usecases/lancer_un_de.dart';
 import '../../features/jets/domain/usecases/lire_historique.dart';
 import '../../features/jets/domain/usecases/vider_historique.dart';
 import '../../features/jets/presentation/jets_cubit.dart';
+import '../../features/passeurs/data/passeurs_repository_drift.dart';
+import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
+import '../../features/passeurs/domain/usecases/gerer_passeurs.dart';
+import '../../features/passeurs/presentation/passeurs_cubit.dart';
+import '../../features/routes/data/routes_en_memoire.dart';
+import '../../features/routes/domain/repositories/routes_repository.dart';
+import '../../features/routes/domain/usecases/gerer_routes.dart';
+import '../../features/routes/presentation/routes_cubit.dart';
+import '../../features/traversees/domain/usecases/calculer_jugement.dart';
+import '../../features/traversees/presentation/jugement_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -33,6 +43,17 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     sl.get<UtilisateurCourantSimule>,
   );
   sl.registerFactory<RoleCubit>(() => RoleCubit(sl()));
+
+  sl.registerLazySingleton<PasseursRepository>(
+    () => PasseursRepositoryDrift(sl()),
+  );
+  sl.registerFactory<GererPasseurs>(() => GererPasseurs(sl(), sl()));
+  sl.registerFactory<PasseursCubit>(() => PasseursCubit(sl()));
+  sl.registerLazySingleton<RoutesRepository>(RoutesEnMemoire.new);
+  sl.registerFactory<GererRoutes>(() => GererRoutes(sl(), sl()));
+  sl.registerFactory<RoutesCubit>(() => RoutesCubit(sl()));
+  sl.registerFactory<CalculerJugement>(() => CalculerJugement(sl()));
+  sl.registerFactory<JugementCubit>(() => JugementCubit(sl()));
 
   // Feature jets : data, puis domain, puis presentation.
   sl.registerLazySingleton<SourceDeHasard>(

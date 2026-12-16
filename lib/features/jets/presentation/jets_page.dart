@@ -68,6 +68,27 @@ class _Contenu extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          Text('CendrePass', style: Theme.of(context).textTheme.titleLarge),
+          const Text('Le Comptoir des Trois Lunes — prototype pédagogique'),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).pushNamed('/passeurs'),
+                child: const Text('Registre des passeurs'),
+              ),
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).pushNamed('/routes'),
+                child: const Text('Routes du comptoir'),
+              ),
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).pushNamed('/jugement'),
+                child: const Text('Jugement des traversées'),
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
           if (dernier != null)
             Text(
