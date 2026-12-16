@@ -1,6 +1,6 @@
-# Projet de l'équipe n° X : le registre d'un comptoir de Passeurs (thème A)
+# Projet de l'équipe n° 04 : le registre d'un comptoir de Passeurs (thème A)
 
-Nom de notre comptoir : à compléter par l'équipe.
+Nom de notre comptoir : CendrePass – Le Comptoir des Trois Lunes.
 
 ## Vision
 
@@ -31,10 +31,10 @@ Les libellés affichés du monde (noms des rangs, lieux, textes) se rangent dans
 1. En tant que greffier, je veux inscrire un passeur d'une voie donnée, avec le souffle du rang 1 de cette voie, afin que son registre existe dès son arrivée au comptoir.
 2. En tant que greffier, je veux ouvrir une route (nature du péril, péril, usure, renom promis), afin que les traversées puissent être jugées contre une route connue.
 3. En tant que greffier, je veux saisir l'éclat de la lune pour un passeur et une route et obtenir le total et le passage tenu ou rompu, afin que chaque traversée soit jugée de la même façon (règle 3).
-4. En tant que greffier, je veux que l'éclat soit un entier de 1 à 20, qu'un éclat de 20 (pleine cendrelune) donne toujours un passage tenu (`tenue_pleine_lune`) et un éclat de 1 (lune noire) toujours un passage rompu (`rompue_lune_noire`), quel que soit le total, afin que les lunes franches décident de l'issue (règle 2).
+4. ~~En tant que greffier, je veux que l'éclat soit un entier de 1 à 20, qu'un éclat de 20 (pleine cendrelune) donne toujours un passage tenu (`tenue_pleine_lune`) et un éclat de 1 (lune noire) toujours un passage rompu (`rompue_lune_noire`), quel que soit le total, afin que les lunes franches décident de l'issue (règle 2).~~ (reportée)
 5. En tant que greffier, je veux qu'un passeur épuisé (souffle à 0) ne puisse pas être jugé et que l'usure du souffle soit appliquée avec un plancher à 0, afin que les soldes ne soient plus contestées (règles 1 et 4). Je veux aussi pouvoir accorder un repos à un passeur épuisé.
 6. En tant que greffier, je veux que le renom soit cumulé et que le rang change aux seuils prévus, afin que l'on puisse expliquer pourquoi un passeur est à tel rang (règles 5 et 6).
-7. En tant que passeur, je veux consulter ma fiche avec l'historique de mes traversées, afin de suivre mon souffle et mon rang. En tant que greffier, je veux voir quels passeurs sont épuisés et lesquels vont changer de rang.
+7. ~~En tant que passeur, je veux consulter ma fiche avec l'historique de mes traversées, afin de suivre mon souffle et mon rang. En tant que greffier, je veux voir quels passeurs sont épuisés et lesquels vont changer de rang.~~ (reportée)
 
 ## Première user story conseillée
 
@@ -48,13 +48,13 @@ Critères d'acceptation :
 
 ## Rôles dans l'équipe
 
-À compléter. Dans une équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
+Dans notre équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
 
 | Rôle | Ce qu'il tient | Identifiant GitHub |
 |---|---|---|
-| Gardien produit et conformité | ce fichier, `docs/monde.md`, les cas d'acceptation, la fiche de conformité | à compléter |
-| Gardien des données | modèle, migrations, seed, import CSV | à compléter |
-| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), GitHub Actions, test d'architecture sur l'aléa | à compléter |
+| Gardien produit et conformité | ce fichier, `docs/monde.md`, les cas d'acceptation, la fiche de conformité | Djibril Camara — `djibrilcamara2359-byte` |
+| Gardien des données | modèle, migrations, seed, import CSV | Ahmed Lukmanda Ginting — `lukmandagint` |
+| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), GitHub Actions, test d'architecture sur l'aléa | Najib Zarfaoui — `najibzrf` |
 | Gardien conformité (équipe de 4 ou 5) | fiche, pseudonymisation, originalité du monde, contact avec le RSSI | à compléter |
 | Gardien de la démonstration (équipe de 5) | README testé à froid, lexique et jeu de données de soutenance, scénario de démonstration | à compléter |
 
@@ -80,4 +80,8 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
-- JJ/MM/AAAA : à compléter.
+- 04/12/2026 : nom CendrePass – Le Comptoir des Trois Lunes et répartition des trois rôles confirmés par Najib ; à relire par les coéquipiers.
+- 04/12/2026 : stories 1, 2, 3, 5 et 6 retenues pour les premières séances, choix confirmé par Najib. Elles couvrent l'inscription, les routes, le jugement, le souffle et la progression.
+- 04/12/2026 : story 4 reportée pour prioriser la règle 3 ; story 7 reportée jusqu'à la disponibilité du registre des traversées. Toutes deux restent à livrer.
+- 04/12/2026 : première story (règle 3 isolée) : PR #12 approuvée par Djibril et fusionnée dans la branche d'intégration ; fusion dans main encore à réaliser.
+- Les sept cas d'acceptation du clou complet seront rédigés par le gardien produit humain avant le développement des règles restantes par l'agent.
